@@ -39,7 +39,7 @@ describe("naive.config.ts", () => {
     expect(result.config.apps.map((a) => [a.name, a.mcp, a.required])).toEqual([["dashboard", "/mcp", true]]);
     // Every agency template carries the platform's four mini apps, declared as the crews declare them.
     const crews = JSON.parse(readFileSync(new URL("./crews/clients/naive.config.json", import.meta.url), "utf8"));
-    expect(result.config.mini_apps?.map((a) => a.name)).toEqual(["CRM", "Calendar", "Ads", "SEO & GEO"]);
+    expect(result.config.mini_apps?.map((a) => a.name)).toEqual(["CRM", "Calendar", "Ads"]);
     expect(result.config.mini_apps).toEqual(crews.mini_apps);
     // The crew that a template with a per-client trio provisions per client, published for the studio.
     expect(result.config.crew_per_client?.map((a) => a.name)).toEqual(TEMPLATES[TEMPLATE].crew.map((a) => a.name));

@@ -22,7 +22,7 @@ You answer three questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] For each client you already have, add their goals, budget and brand notes to the CRM.
 - [ ] Give the media planner read access to each client's ad accounts.
 

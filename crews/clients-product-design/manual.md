@@ -8,7 +8,7 @@ This team designs physical products for your clients. It turns a brief into file
 
 You add it to a company you already have, beside any other team. The CRM, the Calendar, the Ads app and the SEO & GEO app are shared with every other team in the company.
 
-Every email waits for your yes. Every job reaches you once, in one review from the Product design lead, before a client sees it. Every video waits for your yes before it is made.
+On autopilot (the default) emails go out without asking; turn it off and every email waits for your yes. Every job reaches you once, in one review from the Product design lead, before a client sees it. Every video waits for your yes before it is made.
 
 **You:** say what you design, for whom, and what must be buildable. Send briefs. Approve each job before a client sees it.
 
@@ -26,7 +26,7 @@ You answer three questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Add each client you already have to the CRM, with what they make.
 
 ## 🤝 Agent team configuration

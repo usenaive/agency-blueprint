@@ -6,7 +6,7 @@
 
 This company is a research agency. A team of agents signs clients, frames each client's question, sizes the market from public sources, tears down competitors and counts what buyers say. Every figure carries its source. A CRM holds every lead and client.
 
-Every email waits for your yes. Every report is filed for your review before a client sees it.
+On autopilot (the default) emails go out without asking; turn it off and every email waits for your yes. Every report is filed for your review before a client sees it.
 
 **You:** say which markets you cover and which decisions your research supports. Approve emails and review each report. Present findings to the client.
 
@@ -22,7 +22,7 @@ You answer three questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Add each client you already have, with the decision they face, to the CRM.
 
 > ⚠️ A figure with no source doesn't go in a report. If the team can't source a number, it says so. Never fill a gap with a guess dressed as a fact.

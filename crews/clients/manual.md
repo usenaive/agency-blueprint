@@ -21,7 +21,7 @@ You answer two questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain, so the team writes from your address.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Add any client you already have to the CRM, with one line on what you do for them.
 
 > ⚠️ Write a price you would really charge. A lead who books a call expects the number they read.
@@ -31,7 +31,7 @@ On day one:
 Each seat does one job. They hand work on through the board, and the CEO keeps them pointed at your plan.
 
 - **New business is your agency's.** Its sales finds and signs clients for every team, and hands each one to the client lead.
-- **Client lead** runs each client: the kickoff, the calls, the weekly update and the renewal. When Delivery's work for a job is done, it puts it in one file and asks you once to approve it, in Needs you. It drafts each email; your agency sends it once you say yes.
+- **Client lead** runs each client: the kickoff, the calls, the weekly update and the renewal. When Delivery's work for a job is done, it puts it in one file and asks you once to approve it, in Needs you. It drafts each email; your agency's Inbox sends it, on autopilot without asking, with autopilot off once you say yes.
 - **Delivery** does the client work: research, drafts, pages and reports. Each piece is saved in Files and goes to the Client lead, never straight to you.
 
 To change a seat's job, tell the CEO in plain words. To change what a seat may do alone, open the agent and change its tools. Sending email always asks.

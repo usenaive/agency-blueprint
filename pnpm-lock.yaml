@@ -43,8 +43,8 @@ importers:
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.17)
       '@usenaive-sdk/blueprints':
-        specifier: ^0.20.0
-        version: 0.20.0
+        specifier: ^0.21.0
+        version: 0.21.0
       '@usenaive-sdk/cli':
         specifier: ^1.0.0
         version: 1.0.0
@@ -760,8 +760,8 @@ packages:
   '@types/react@19.2.17':
     resolution: {integrity: sha512-MXfmqaVPEVgkBT/aY0aGCkRWWtByiYQXo3xdQ8r5RzuFrPiRn8Gar2tQdXSUQ2GKV3bkXckek89V8wQBY2Q/Aw==}
 
-  '@usenaive-sdk/blueprints@0.20.0':
-    resolution: {integrity: sha512-F6/9b50ddAn/phhdnTr+mLfLaxFaQjpvsU2nk9ewxgpOq8XdPnpLfIQODMtM6IZZBXevHAq90voIC7hghIJ+rQ==}
+  '@usenaive-sdk/blueprints@0.21.0':
+    resolution: {integrity: sha512-w5N2SZroXUumkdP6DeFnmSfxf/bf+BqevBbBqaD6iSE7/9pcXK25fwH+xaRK2jIfyRs8WFaJnpRzgBE7KC3r7A==}
     engines: {node: '>=20'}
 
   '@usenaive-sdk/cli@1.0.0':
@@ -769,8 +769,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@usenaive-sdk/managed-agents@0.12.10':
-    resolution: {integrity: sha512-vK2+Y4GqxmTNTe4pGJgiv+RPIRUoVP1QzWaZCFcWpON+gN6oRyagw8iaInSbvRlszXBTwBE6ckW/cJStpKJMiQ==}
+  '@usenaive-sdk/managed-agents@0.13.3':
+    resolution: {integrity: sha512-YmRx8nnJhkHD/4KtYlziJYCvIJRvleGTBWVUBo4sVesfePfNv7J9rOq2AvAy5TKWhK5ANb1Kp5gsdIWiePWw3Q==}
     engines: {node: '>=20'}
 
   '@vitejs/plugin-react@5.2.0':
@@ -932,8 +932,8 @@ packages:
     resolution: {integrity: sha512-CV9TW3Y3f8/wT0BRFc1/KAVQ3TUHiXmaAb6VW9vtiMFf7SLoMd1PdAc4W3KFOFETBJUb90KatHqlsZMWV+R9Gg==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
-  ignore@7.0.16:
-    resolution: {integrity: sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==}
+  ignore@7.0.17:
+    resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
   is-potential-custom-element-name@1.0.1:
@@ -2045,10 +2045,10 @@ snapshots:
     dependencies:
       csstype: 3.2.3
 
-  '@usenaive-sdk/blueprints@0.20.0':
+  '@usenaive-sdk/blueprints@0.21.0':
     dependencies:
-      '@usenaive-sdk/managed-agents': 0.12.10
-      ignore: 7.0.16
+      '@usenaive-sdk/managed-agents': 0.13.3
+      ignore: 7.0.17
       jiti: 2.7.0
       zod: 4.6.7
 
@@ -2056,7 +2056,7 @@ snapshots:
     dependencies:
       jiti: 2.7.0
 
-  '@usenaive-sdk/managed-agents@0.12.10':
+  '@usenaive-sdk/managed-agents@0.13.3':
     dependencies:
       zod: 4.6.7
 
@@ -2237,7 +2237,7 @@ snapshots:
     transitivePeerDependencies:
       - '@noble/hashes'
 
-  ignore@7.0.16: {}
+  ignore@7.0.17: {}
 
   is-potential-custom-element-name@1.0.1: {}
 

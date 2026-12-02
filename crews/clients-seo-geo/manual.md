@@ -8,7 +8,7 @@ This team wins search for your clients. It covers two kinds of search. SEO is ra
 
 You add it to a company you already have, beside any other team. It finds and signs clients, audits each client's site, writes the pages and articles that should rank, and tunes them so AI answers cite them. The CRM, the Calendar, the Ads app and the SEO & GEO app are shared with every other team in the company.
 
-Every email waits for your yes. Every piece of client work reaches you once, in one review from the SEO & GEO lead, before a client sees it. Each piece also shows in the SEO & GEO app.
+On autopilot (the default) emails go out without asking; turn it off and every email waits for your yes. Every piece of client work reaches you once, in one review from the SEO & GEO lead, before a client sees it. Each piece also shows in the SEO & GEO app.
 
 **You:** say what you sell, to whom, and which competitors your clients lose to. Approve emails and review each job. Take the calls the team books, and own each client relationship.
 
@@ -24,7 +24,7 @@ You answer three questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain, so the team writes from your address.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Add any client you already have to the CRM, with their domain and what you do for them.
 
 > ⚠️ Never promise a ranking or a citation. No one controls either. Sell the work and the reporting, not a position.
