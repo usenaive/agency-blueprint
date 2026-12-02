@@ -231,7 +231,7 @@ describe("the Client agency (clients)", () => {
     expect(config.agents.map((agent) => agent.name)).toEqual(["Client lead", "Delivery"]);
   });
 
-  // The Agency's hello@ is on the company's free domain, made by its apply (vetta-mono ADR-3817, ADR-3913): no one buys a domain for it.
+  // The Agency's hello@ is on the company's free domain, made by its apply (vetta-mono ADR-3817, ADR-3914): no one buys a domain for it.
   it("says an address not there yet is being set up, never that a domain is needed", async () => {
     const config = await configOf("clients");
     expect(config.roadmap?.day_one).not.toContain("domain");
