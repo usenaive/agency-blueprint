@@ -231,10 +231,15 @@ describe("the Client agency (clients)", () => {
     expect(config.agents.map((agent) => agent.name)).toEqual(["Client lead", "Delivery"]);
   });
 
-  it("says a company starts with no address, since an apply never mints a domain", async () => {
+  // The Agency's hello@ is on the company's free domain, made by its apply (vetta-mono ADR-3817, ADR-3913): no one buys a domain for it.
+  it("says an address not there yet is being set up, never that a domain is needed", async () => {
     const config = await configOf("clients");
     expect(config.roadmap?.day_one).toContain("domain");
-    expect((await lead("clients")).system).toContain("Domains tab");
+    for (const name of ["clients", "clients-seo-geo"]) {
+      const { system } = await lead(name);
+      expect(system).toContain("tell the person once that it is being set up.");
+      expect(system).not.toContain("Domains tab");
+    }
   });
 
   // QA r10 (Harrow): the Client lead had no review, so it sent Delivery's benchmark to the CEO, which reviewed it itself;
