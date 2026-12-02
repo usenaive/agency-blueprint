@@ -26,9 +26,9 @@ import { AGENCY_IDENTITY } from "./templates/blank.ts";
 import { PROJECT, TEMPLATE } from "./templates/index.ts";
 
 /**
- * The platform's four mini apps every agency template carries (the owner's rule: SEO & GEO, Ads,
- * Calendar and CRM), declared exactly as the Client agency's crews declare them
- * (`crews/clients-recruiting/naive.config.json`). They are the platform's own screens over the
+ * The platform's three mini apps every agency template carries (the owner's rule, 2026-12-01: CRM,
+ * Calendar and Ads; SEO & GEO is the SEO & GEO team's alone, `crews/clients-seo-geo/`), declared exactly
+ * as the Client agency's crews declare them (`crews/clients-recruiting/naive.config.json`). They are the platform's own screens over the
  * company's CRM, calendar and tagged files — nothing to build — and sit beside the dashboard app.
  */
 const MINI_APPS: NonNullable<DefineInput["mini_apps"]> = [
@@ -53,13 +53,6 @@ const MINI_APPS: NonNullable<DefineInput["mini_apps"]> = [
     pages: [{ slug: "ads", title: "Ads", spec: { root: "page", elements: {
       page: { type: "Page", props: {}, children: ["ads"] },
       ads: { type: "AdsLibrary", props: {} },
-    } } }],
-  },
-  {
-    slug: "seo-geo", name: "SEO & GEO", icon: "list",
-    pages: [{ slug: "seo", title: "SEO & GEO", spec: { root: "page", elements: {
-      page: { type: "Page", props: {}, children: ["seo"] },
-      seo: { type: "SeoLibrary", props: {} },
     } } }],
   },
 ];

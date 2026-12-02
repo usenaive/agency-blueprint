@@ -2,8 +2,8 @@
  * The Client agency's crews (`crews/<blueprint>/`), each loaded by the engine's own `naive up`
  * loader. Each is its own blueprint on the platform, always with the template `agency`
  * (`clients/agency`, `clients-recruiting/agency`, …), so the ids companies already hold never change.
- * None has an app to build: the CRM, Calendar, Ads and SEO & GEO are the platform's own mini apps,
- * and every crew carries all four (the owner's rule for every agency template).
+ * None has an app to build: the CRM, Calendar and Ads are the platform's own mini apps, and every
+ * crew carries those three (the owner's rule, 2026-12-01); the SEO & GEO team adds its SEO & GEO app.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -225,9 +225,9 @@ it("gives every research analyst the per-card web cap as config the platform enf
 });
 
 describe("the Client agency (clients)", () => {
-  it("runs on the CRM, Calendar, Ads and SEO & GEO with its Client lead and Delivery", async () => {
+  it("runs on the CRM, Calendar and Ads with its Client lead and Delivery", async () => {
     const config = await configOf("clients");
-    expect(config.mini_apps?.map((app) => app.slug)).toEqual(["crm", "calendar", "ads", "seo-geo"]);
+    expect(config.mini_apps?.map((app) => app.slug)).toEqual(["crm", "calendar", "ads"]);
     expect(config.agents.map((agent) => agent.name)).toEqual(["Client lead", "Delivery"]);
   });
 
@@ -267,10 +267,11 @@ describe.each(SPECIALISMS)("the %s crew", (blueprint, specialists) => {
     expect((await seats(blueprint)).map((agent) => agent.name)).toEqual([leadOf(blueprint), ...specialists]);
   });
 
-  it("runs on the Client agency's four apps: CRM, Calendar, Ads and SEO & GEO", async () => {
+  it("runs on the Client agency's apps, CRM, Calendar and Ads, and only SEO & GEO adds its own", async () => {
     const [config, base] = [await configOf(blueprint), await configOf("clients")];
-    expect(config.mini_apps?.map((app) => app.slug)).toEqual(["crm", "calendar", "ads", "seo-geo"]);
-    expect(config.mini_apps).toEqual(base.mini_apps);
+    const own = blueprint === "clients-seo-geo" ? ["seo-geo"] : [];
+    expect(config.mini_apps?.map((app) => app.slug)).toEqual(["crm", "calendar", "ads", ...own]);
+    expect(config.mini_apps?.slice(0, 3)).toEqual(base.mini_apps);
     expect(config.questions.map((one) => one.key).slice(0, 2)).toEqual(["about", "offer"]);
     expect(config.questions).toHaveLength(3);
   });
