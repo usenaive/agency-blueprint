@@ -22,7 +22,7 @@ You answer three questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Write your scope letter: what you test, where, when, with which test accounts, and what you never do.
 
 > ⚠️ Never test a product without the owner's written permission and an agreed scope. Use test accounts the client gives you. Never try to reach other people's data, never overload a service, and stop at once if you find something that harms real users. Report it to the client first.

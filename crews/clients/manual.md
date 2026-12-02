@@ -21,7 +21,7 @@ You answer two questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain, so the team writes from your address.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Add any client you already have to the CRM, with one line on what you do for them.
 
 > ⚠️ Write a price you would really charge. A lead who books a call expects the number they read.

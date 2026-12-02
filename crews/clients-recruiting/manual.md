@@ -22,7 +22,7 @@ You answer three questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain, so the team writes from your address.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Add each client you already have and their open roles to the CRM.
 - [ ] Read the first role brief when it lands. Correct it.
 

@@ -26,7 +26,7 @@ You answer three questions. Every agent reads them before each run.
 
 On day one:
 
-- [ ] Connect your email domain.
+- [ ] Optional: connect your own email domain. Until then the team writes from the free hello@ address.
 - [ ] Add each client you already have to the CRM, with what they make.
 
 ## 🤝 Agent team configuration

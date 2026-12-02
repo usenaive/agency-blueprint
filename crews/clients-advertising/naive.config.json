@@ -6,7 +6,7 @@
   "title": "Advertising team",
   "description": "A team specialised in advertising: account audits and campaign plans, the creative to run them, and a weekly report, with an Ads app that holds every ad. It stops only for money: you approve each client's plan and monthly budget, and every spend change.",
   "roadmap": {
-    "day_one": "Connect your email domain and plan your first campaign",
+    "day_one": "Plan your first campaign",
     "every_day": "Campaign plans and budgets to approve"
   },
   "questions": [
