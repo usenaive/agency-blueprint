@@ -6,7 +6,7 @@
 
 This company is an agency that tests clients' live products. Testers use each client's product as a real customer would, push on its edges, and write up every gap with steps to reproduce. A CRM holds every lead and client.
 
-Every browser session waits for your yes, with the address on its card. Every email waits for your yes. Testing happens only on products a client has asked you to test, in writing.
+Every browser session waits for your yes, with the address on its card. On autopilot (the default) emails go out without asking; turn it off and every email waits for your yes. Testing happens only on products a client has asked you to test, in writing.
 
 **You:** say what kinds of products your clients ship and which journeys matter. Get written permission and scope from each client. Approve each test session and each report.
 

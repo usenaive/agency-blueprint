@@ -107,5 +107,5 @@ Grow in this order. Move on only when the last step is steady.
 - **The CEO proposed seats I don't need.** Say which job matters most. Hire that one seat first.
 - **A seat's drafts miss the mark.** Its brief is too broad. Tell the CEO what good looks like, with one real example.
 - **Leads are a poor fit.** Your first answer is too broad. Name the buyer, the size and the place.
-- **A client says they got an email you didn't approve.** Open the seat and check its tools. Sending email should ask. Tell the CEO to set it back.
+- **A client says they got an email you didn't approve.** On autopilot emails send without asking. Turn autopilot off so each one asks, and tell the CEO what never to send.
 - **The CRM is out of date.** Ask your client seat to read the calendar and update each client once a week.

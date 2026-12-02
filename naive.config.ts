@@ -126,7 +126,7 @@ export default defineProject({
       description: "The agency itself — the persona its agents read, draft and connect accounts as.",
       /**
        * The company's one inbox (owner, 2026-11-17, ADR-3132 in usenaive/vetta-mono): `hello@` on the company's
-       * domain, its mail waking the `inbox` seat, which reads nothing else and sends only on a yes. Teams declare none, so every
+       * domain, its mail waking the `inbox` seat, which reads nothing else and sends only a lead's draft the CEO passes it (on autopilot without asking). Teams declare none, so every
        * team's mail is this one, and outside mail never wakes a seat that reads client files.
        */
       inbox: { localpart: "hello", agent: "inbox" },

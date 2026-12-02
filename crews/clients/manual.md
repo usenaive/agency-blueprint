@@ -31,7 +31,7 @@ On day one:
 Each seat does one job. They hand work on through the board, and the CEO keeps them pointed at your plan.
 
 - **New business is your agency's.** Its sales finds and signs clients for every team, and hands each one to the client lead.
-- **Client lead** runs each client: the kickoff, the calls, the weekly update and the renewal. When Delivery's work for a job is done, it puts it in one file and asks you once to approve it, in Needs you. It drafts each email; your agency sends it once you say yes.
+- **Client lead** runs each client: the kickoff, the calls, the weekly update and the renewal. When Delivery's work for a job is done, it puts it in one file and asks you once to approve it, in Needs you. It drafts each email; your agency's Inbox sends it, on autopilot without asking, with autopilot off once you say yes.
 - **Delivery** does the client work: research, drafts, pages and reports. Each piece is saved in Files and goes to the Client lead, never straight to you.
 
 To change a seat's job, tell the CEO in plain words. To change what a seat may do alone, open the agent and change its tools. Sending email always asks.

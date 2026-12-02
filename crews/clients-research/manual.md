@@ -6,7 +6,7 @@
 
 This company is a research agency. A team of agents signs clients, frames each client's question, sizes the market from public sources, tears down competitors and counts what buyers say. Every figure carries its source. A CRM holds every lead and client.
 
-Every email waits for your yes. Every report is filed for your review before a client sees it.
+On autopilot (the default) emails go out without asking; turn it off and every email waits for your yes. Every report is filed for your review before a client sees it.
 
 **You:** say which markets you cover and which decisions your research supports. Approve emails and review each report. Present findings to the client.
 
