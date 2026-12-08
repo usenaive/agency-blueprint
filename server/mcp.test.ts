@@ -352,6 +352,27 @@ describe("mcp tools", () => {
     expect(((await handleMcp(call("update_site", {}), store, null)) as CallResult).result.isError).toBe(true);
   });
 
+  // vetta-mono ADR-4126: the dashboard read "Northwind Agency" for a company called "vincent's team".
+  it("update_site keeps the company's own name: any other is refused, the company's is taken", async () => {
+    const context = { company: "vincent's team", answers: [] };
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async (url: string) =>
+      url.includes("/context") ? new Response(JSON.stringify(context), { status: 200 })
+        : new Response(JSON.stringify({ data: [{ id: "bpi_1", status: "applied", applied_at: "2026-12-08T00:00:00Z" }] }), { status: 200 })));
+    try {
+      const config = { baseUrl: "https://api.example", apiKey: "secret", identityId: null, project: "agency" };
+      const store = freshStore();
+      const invented = (await handleMcp(call("update_site", { site: { company: "Northwind Agency" } }), store, config)) as CallResult;
+      expect(invented.result.isError).toBe(true);
+      expect(invented.result.content[0]!.text).toContain(`company is the company's own name, "vincent's team"`);
+      expect(store.site().company).toBe("Your agency");
+      const own = (await handleMcp(call("update_site", { site: { company: "vincent's team" } }), store, config)) as CallResult;
+      expect(own.result.isError).toBeUndefined();
+      expect(store.site().company).toBe("vincent's team");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("answers tool errors as isError results, not protocol errors", async () => {
     const store = freshStore();
     const missing = (await handleMcp(call("get_client", { id: "cli_missing" }), store, null)) as CallResult;

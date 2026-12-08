@@ -1,8 +1,9 @@
 import { Bot, Building2, ClipboardCheck, House, ListChecks, ShieldAlert, Settings2 } from "lucide-react";
 import { NavLink, Outlet } from "react-router";
 import { useApi } from "./api";
-import { signedClients, TEMPLATE, type Client } from "./data";
+import { signedClients, type Client } from "./data";
 import { waitingOn, type PlatformSession } from "./platform";
+import { companyName, type ContextReply } from "./screens/Home";
 
 /** The rail follows the studio's own geometry: a 56px workspace head sharing
  * the pane header's hairline, flat nav rows, then the active clients as a
@@ -15,6 +16,8 @@ export function Shell() {
   // stopped working until someone answers it, and it is invisible on every other screen.
   const { data: sessions } = useApi<{ data?: PlatformSession[] }>("/sessions?status=idle");
   const active = signedClients(clients ?? []);
+  const { data: context } = useApi<ContextReply>("/context");
+  const company = companyName(context);
   const nav = [
     { to: "/", label: "Home", Icon: House, count: undefined as number | undefined },
     { to: "/launch-review", label: "Launch review", Icon: ListChecks, count: undefined as number | undefined },
@@ -30,9 +33,9 @@ export function Shell() {
       <nav className="rail flex shrink-0 flex-col border-r border-line bg-ground">
         <div className="rail-head shrink-0 px-3">
           <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-action text-[11px] font-medium text-on-action">
-            {TEMPLATE.words.brand.slice(0, 1)}
+            {company.slice(0, 1)}
           </span>
-          <span className="min-w-0 truncate text-[0.8125rem] font-medium">{TEMPLATE.words.brand}</span>
+          <span className="min-w-0 truncate text-[0.8125rem] font-medium">{company}</span>
           <span className="ml-auto font-mono text-[0.6875rem] tracking-[0.08em] text-ink-3">AGENCY</span>
         </div>
 

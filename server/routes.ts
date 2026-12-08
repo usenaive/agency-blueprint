@@ -612,10 +612,10 @@ async function platformRoutes(req: ApiRequest, ctx: ApiContext): Promise<ApiRepl
       const state = store.read();
       const posts = state.posts;
       const internalRecords = state.clients.filter(nameOnly);
-      const answers = (() => {
-        const value = platform.context.context as { answers?: { key?: string; value?: unknown }[] } | null;
-        return value?.answers ?? [];
-      })();
+      const value = platform.context.context as { answers?: { key?: string; value?: unknown }[]; company?: string | null } | null;
+      const answers = value?.answers ?? [];
+      // The company's own name (vetta-mono ADR-4126): a site under any other is not this agency's.
+      const company = value?.company?.trim() || null;
       const hasPricingAnswer = answers.some((answer) => ["pricing", "public_identity"].includes(answer.key ?? "") && String(answer.value ?? "").trim() !== "");
       return {
         status: 200,
@@ -626,7 +626,7 @@ async function platformRoutes(req: ApiRequest, ctx: ApiContext): Promise<ApiRepl
             company: site.company,
             contact_email: site.contact.email,
             placeholder_email: site.contact.email === "" || /\.example$/i.test(site.contact.email),
-            generic_company: site.company === "Your agency" || site.company === ACTIVE_TEMPLATE.words.brand,
+            generic_company: site.company === "Your agency" || (company !== null && site.company !== company),
             pricing_without_answer: !hasPricingAnswer && site.pricing.tiers.some((tier) => /\$\s*\d/.test(tier.price)),
             prices: site.pricing.tiers.map((tier) => tier.price),
           },

@@ -436,6 +436,17 @@ describe("the home screen", () => {
     expect(asked).not.toContain("/api/sessions");
   });
 
+  // vetta-mono ADR-4126: the rail and the home read "Northwind Agency" for a company called "vincent's team".
+  it("calls the agency by the company's own name, and by no made-up one while it has none", async () => {
+    const named = await render("/home", (path) =>
+      path.includes("/api/context") ? { body: { ...context, context: { ...context.context, company: "vincent's team" } } } : { body: [] });
+    expect(named.text().match(/vincent's team/g)?.length).toBe(2);
+    expect(named.text()).not.toContain("Northwind");
+    const unnamed = await render("/home", (path) => (path.includes("/api/context") ? { body: { ...context, context: { ...context.context, company: null } } } : { body: [] }));
+    expect(unnamed.text()).toContain("Your agency");
+    expect(unnamed.text()).not.toContain("Northwind");
+  });
+
   it("says why a card is empty when its read failed, rather than showing no agents and nothing waiting", async () => {
     const { text } = await render("/home", (path) =>
       path.includes("/api/context") ? { body: context }
