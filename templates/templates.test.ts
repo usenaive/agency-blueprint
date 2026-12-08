@@ -110,12 +110,14 @@ describe("every template of this blueprint", () => {
 
   it.each(all)("$name never sends an agent to a setup answer the template did not ask for", (template) => {
     // A context with no pricing answer (one installed before the question, or a retired template's)
-    // sends the site-builder and the proposal-writer to the operator — never to read the absence as
-    // "free" or to invent a tier.
+    // never reads the absence as "free" or invents a tier. The CEO asks the operator the setup
+    // questions (vetta-mono ADR-4125), so neither seat asks how they price.
     const asked = new Set(template.questions.map((q) => q.key));
     for (const name of ["site-builder", "proposal-writer"]) {
       const agent = template.agents.find((a) => a.name === name)!;
-      expect(agent.system, name).toMatch(/pricing answer when the context holds one.*when it does not.*ask_operator/);
+      expect(agent.system, name).toMatch(/pricing answer when the context holds one.*when it does not/);
+      expect(`${agent.system} ${agent.intake?.message}`, name).not.toMatch(/ask_operator (and leave|how they price)/);
+      expect(agent.system, name).toContain("never ask a setup question (the CEO does)");
     }
     const gap = template.agents.find((a) => a.name === "gap-researcher")!;
     expect((gap.system ?? "").includes("third setup answer")).toBe(asked.has("competitors"));
