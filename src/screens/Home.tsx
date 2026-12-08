@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { useApi } from "../api";
 import { PageHeader } from "../components/kit";
-import { TEMPLATE, type Agent } from "../data";
+import type { Agent } from "../data";
 import { STOP_REASON, waitingOn, type PlatformSession } from "../platform";
 
 /** `GET /api/context`: the project context (canonical-spec §31.8) plus the install's team and intake report. */
@@ -10,7 +10,12 @@ export interface ProjectContext {
   answers: { key: string; label: string; value: string | string[] }[];
   template: string | null;
   updated_at: string;
+  /** The company's own name, `null` while it has none (vetta-mono ADR-4126): the only name these screens print. */
+  company?: string | null;
 }
+
+/** What the screens call the agency: the company's own name, never a made-up one. */
+export const companyName = (reply: ContextReply | null): string => reply?.context?.company?.trim() || "Your agency";
 export interface IntakeLine {
   name: string;
   action: string;
@@ -108,7 +113,7 @@ export function Home() {
 
   return (
     <div className="pane-in">
-      <PageHeader title={TEMPLATE.words.brand} subtitle="What the team knows, what it did on day one, and what is waiting on you." />
+      <PageHeader title={companyName(ctx)} subtitle="What the team knows, what it did on day one, and what is waiting on you." />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Project context">
           {ctx ? (

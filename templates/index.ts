@@ -37,8 +37,6 @@ export const PROJECT = "agency";
 
 /** The words a screen prints that change with the template. The layout around them does not. */
 export interface TemplateWords {
-  /** The demo agency's name in the rail — rename it to yours. */
-  brand: string;
   clientsSubtitle: string;
   noActiveClients: string;
   agentsSubtitle: string;
@@ -77,7 +75,6 @@ const blank: TemplateVocabulary = {
     { id: "audit", label: "Audit", description: "A review of the client's site, channels or campaigns." },
   ],
   words: {
-    brand: "Northwind Agency",
     clientsSubtitle: "Every active engagement — open one to see its connections, calendar, agents and deliverables.",
     noActiveClients: "No clients yet — a deal marked won on the CRM becomes one, onboarded with its workspace and team.",
     agentsSubtitle: "Every agent working for this agency.",

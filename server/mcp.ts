@@ -10,7 +10,7 @@
  * platform API key is never an MCP credential.
  */
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { listAgents, provisionClientAgents, proxyFetch, type AgentRow, type ProxyConfig } from "./proxy.ts";
+import { latestContext, listAgents, provisionClientAgents, proxyFetch, type AgentRow, type ProxyConfig } from "./proxy.ts";
 import { SITE_SECTIONS } from "../site/site.config.ts";
 import { ACTIVE } from "../templates/index.ts";
 import { nameOnly, type DraftPostInput, type Store } from "./store.ts";
@@ -113,7 +113,7 @@ export const TOOLS = [
     client: str("Client id"), from: str("ISO day, inclusive"), to: str("ISO day, inclusive"),
   }, ["client", "from", "to"]) },
   { name: "get_site", description: "The agency's public site as it is published: every section, as one record.", inputSchema: obj({}, []) },
-  { name: "update_site", description: "Replace whole sections of the public site. Each key given replaces that section in full and must keep its shape (read get_site first); the change is live once the operator approves this call. Never invent a result, a number or a client name.", inputSchema: obj({
+  { name: "update_site", description: "Replace whole sections of the public site. Each key given replaces that section in full and must keep its shape (read get_site first); the change is live once the operator approves this call. Never invent a result, a number or a client name; company is the company's own name, never one you made up.", inputSchema: obj({
     site: { type: "object", description: `Sections to replace: any of ${SITE_SECTIONS.join(", ")}.` },
   }, ["site"]) },
 ] as const;
@@ -255,12 +255,27 @@ async function callTool(name: string, params: Record<string, unknown>, store: St
     case "update_site": {
       const patch = params.site;
       if (typeof patch !== "object" || patch === null || Array.isArray(patch)) throw new ToolError("site is required");
+      if ("company" in patch && config !== null) await assertCompanyName(config, (patch as { company?: unknown }).company);
       const updated = store.updateSite(patch as Record<string, unknown>);
       if (!updated) throw new ToolError(`site must name only ${SITE_SECTIONS.join(", ")}, each in the shape get_site returns`);
       return updated;
     }
     default:
       throw new ToolError(`unknown tool: ${name}`);
+  }
+}
+
+/**
+ * THE AGENCY'S NAME IS THE COMPANY'S (vetta-mono ADR-4126): a site renamed "Northwind Agency" by its builder read as the
+ * company's name. `company` takes only the name the company has, or the holding "Your agency" while it has none; a new
+ * name is the operator's to give, on the platform. A context that cannot be read refuses rather than guesses.
+ */
+async function assertCompanyName(config: ProxyConfig, given: unknown): Promise<void> {
+  const found = await latestContext(config);
+  if (found === null) throw new ToolError("the company's name could not be read just now: leave company out and try again");
+  const named = (found.context as { company?: string | null } | null)?.company?.trim() || "Your agency";
+  if (typeof given !== "string" || given.trim() !== named) {
+    throw new ToolError(`company is the company's own name, "${named}": never another. A new name is the operator's to give: ask them, and use it only once the company carries it.`);
   }
 }
 
